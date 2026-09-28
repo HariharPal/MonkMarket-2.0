@@ -1,0 +1,49 @@
+
+# SPRING Ignores
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+*.log
+
+.env
+*.properties.local
+*.yml.local
+application-local.properties
+application-dev.properties
+
+# Intellij Ignores
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+.project
+.classpath
+.settings/
+.springBeans
+.sts4-cache
+.factorypath
+.apt_generated
+bin/
+
+# Visual Studio Code Ignores
+.vscode/
+
+nbproject/private/
+nbbuild/
+dist/
+
+# Local Ignores
+.DS_Store
+._*
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+hs_err_pid*
