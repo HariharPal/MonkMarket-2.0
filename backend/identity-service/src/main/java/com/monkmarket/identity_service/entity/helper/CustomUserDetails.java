@@ -1,4 +1,4 @@
-package com.drunkncode.identity_service.entity.helper;
+package com.monkmarket.identity_service.entity.helper;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
@@ -19,11 +19,6 @@ public class CustomUserDetails implements UserDetails {
     private String passwordHash;
 
     private Set<GrantedAuthority> authorities;
-//
-//    private boolean enabled;
-//
-//    private boolean accountNonLocked;
-
 
     public CustomUserDetails(UUID userId, String email, String passwordHash, Set<GrantedAuthority> authorities){
         this.userId = userId;
