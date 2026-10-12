@@ -1,4 +1,4 @@
-package com.drunkncode.identity_service;
+package com.monkmarket.identity_service;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

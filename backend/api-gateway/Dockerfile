@@ -1,25 +1,17 @@
-FROM eclipse-temurin:21-jdk AS build
+
+FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
-COPY .mvn .mvn
-COPY mvnw .
-COPY pom.xml .
+COPY . .
 
-RUN chmod +x mvnw
+RUN mvn -pl api-gateway -am clean package -DskipTests
 
-RUN ./mvnw dependency:go-offline
-
-COPY src ./src
-
-RUN ./mvnw clean package -DskipTests
-
-
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:21-jre AS runtime
 
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=build /app/api-gateway/target/*.jar app.jar
 
 EXPOSE 8080
 

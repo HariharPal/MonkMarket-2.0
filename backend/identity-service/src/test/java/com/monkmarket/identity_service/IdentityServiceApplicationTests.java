@@ -1,4 +1,4 @@
-package com.drunkncode.identity_service;
+package com.monkmarket.identity_service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,5 @@
 services:
+
   postgres:
     image: pgvector/pgvector:pg16
     container_name: mm-postgres
@@ -20,7 +21,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USERNAME:-postgres} -d monkmarket",
+          "pg_isready -U ${POSTGRES_USERNAME:-postgres} -d monkmarket"
         ]
       interval: 5s
       timeout: 5s
@@ -30,9 +31,37 @@ services:
     networks:
       - monkmarket-network
 
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: identity-service/Dockerfile
+
+    container_name: mm-identity-service
+    restart: unless-stopped
+
+    ports:
+      - "8081:8081"
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+      DB_URL: jdbc:postgresql://postgres:5432/monkmarket
+      DB_USERNAME: ${POSTGRES_USERNAME:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - monkmarket-network
+
+
   api-gateway:
     build:
-      context: ./api-gateway
+      context: .
+      dockerfile: api-gateway/Dockerfile
 
     container_name: mm-api-gateway
     restart: unless-stopped
@@ -43,15 +72,17 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
 
+    depends_on:
+      identity-service:
+        condition: service_started
+
     networks:
       - monkmarket-network
 
-    depends_on:
-      postgres:
-        condition: service_healthy
 
 volumes:
   postgres_data:
+
 
 networks:
   monkmarket-network:
