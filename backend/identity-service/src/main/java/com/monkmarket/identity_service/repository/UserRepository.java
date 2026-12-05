@@ -1,6 +1,6 @@
 package com.monkmarket.identity_service.repository;
 
-import com.monkmarket.identity_service.entity.User;
+import com.monkmarket.identity_service.entity.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

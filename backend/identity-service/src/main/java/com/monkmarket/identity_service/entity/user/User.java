@@ -1,4 +1,4 @@
-package com.monkmarket.identity_service.entity;
+package com.monkmarket.identity_service.entity.user;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -7,6 +7,7 @@ import java.util.*;
 import com.monkmarket.identity_service.common.enums.Gender;
 import com.monkmarket.identity_service.common.enums.Status;
 
+import com.monkmarket.identity_service.entity.auth.AuthIdentifier;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;

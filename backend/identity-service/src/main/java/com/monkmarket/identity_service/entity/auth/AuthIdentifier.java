@@ -1,10 +1,11 @@
-package com.monkmarket.identity_service.entity;
+package com.monkmarket.identity_service.entity.auth;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.monkmarket.identity_service.common.enums.Provider;
 
+import com.monkmarket.identity_service.entity.user.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -23,6 +23,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(AppException.class)
     public ResponseEntity<Object> handleApp(AppException ex) {
+        log.warn("Request rejected status={}", ex.getStatus().value());
         return ResponseEntity.status(ex.getStatus())
                 .body(ApiResponseBuilder.error(ex.getStatus(), ex.getMessage(), null));
     }

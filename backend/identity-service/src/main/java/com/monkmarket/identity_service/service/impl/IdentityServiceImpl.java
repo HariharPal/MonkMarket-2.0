@@ -3,15 +3,14 @@ package com.monkmarket.identity_service.service.impl;
 import com.monkmarket.identity_service.common.enums.Provider;
 import com.monkmarket.identity_service.common.enums.Status;
 import com.monkmarket.identity_service.dto.internal.ClientInfo;
-import com.monkmarket.identity_service.dto.request.RefreshTokenRequestDto;
 import com.monkmarket.identity_service.dto.request.UserRegisterRequestDto;
 import com.monkmarket.identity_service.dto.request.UserLoginRequestDto;
 import com.monkmarket.identity_service.dto.response.UserRegisterResponseDto;
 import com.monkmarket.identity_service.dto.response.UserLoginResponseDto;
-import com.monkmarket.identity_service.entity.AuthIdentifier;
-import com.monkmarket.identity_service.entity.RefreshSession;
-import com.monkmarket.identity_service.entity.Role;
-import com.monkmarket.identity_service.entity.User;
+import com.monkmarket.identity_service.entity.auth.AuthIdentifier;
+import com.monkmarket.identity_service.entity.auth.RefreshSession;
+import com.monkmarket.identity_service.entity.user.Role;
+import com.monkmarket.identity_service.entity.user.User;
 import com.monkmarket.identity_service.exception.AppException;
 import com.monkmarket.identity_service.repository.AuthIdentifierRepository;
 import com.monkmarket.identity_service.repository.RoleRepository;
@@ -19,8 +18,6 @@ import com.monkmarket.identity_service.repository.UserRepository;
 import com.monkmarket.identity_service.security.JwtService;
 import com.monkmarket.identity_service.service.IdentityService;
 import com.monkmarket.identity_service.service.RefreshTokenService;
-import jakarta.validation.groups.Default;
-import org.springframework.cglib.core.Local;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -28,7 +25,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -104,7 +100,7 @@ public class IdentityServiceImpl implements IdentityService {
         }
 
         Role customerRole = roleRepository.findByRoleName(DEFAULT_ROLE)
-                .orElseThrow(() -> new IllegalStateException("Role " + DEFAULT_ROLE + " is missing - did the Flyway seed migration run?"));
+                .orElseThrow(() -> AppException.conflict("Role " + DEFAULT_ROLE + " is missing - did the Flyway seed migration run?"));
 
         User user = new User();
         user.setEmail(email);
@@ -133,11 +129,7 @@ public class IdentityServiceImpl implements IdentityService {
         refreshTokenService.revokeByRawToken(refreshToken);
     }
 
-    @Override
-    @Transactional
-    public void logoutAll(UUID userId) {
-        refreshTokenService.revokeAllForUser(userId);
-    }
+
 
     @Override
     @Transactional(noRollbackFor = AppException.class)

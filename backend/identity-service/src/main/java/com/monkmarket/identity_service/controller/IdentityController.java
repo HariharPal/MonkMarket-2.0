@@ -7,14 +7,16 @@ import com.monkmarket.identity_service.dto.request.UserLoginRequestDto;
 import com.monkmarket.identity_service.dto.response.UserRegisterResponseDto;
 import com.monkmarket.identity_service.dto.response.UserLoginResponseDto;
 import com.monkmarket.identity_service.service.IdentityService;
-import com.monkmarket.identity_service.service.RefreshTokenService;
 import com.monkmarket.response.ApiResponse;
 import com.monkmarket.response.ApiResponseBuilder;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 
 @RestController
@@ -45,7 +47,6 @@ public class IdentityController {
         identityService.logout(request.refreshToken());
         return ApiResponseBuilder.success("Logged out", null);
     }
-
 
 
     private ClientInfo clientInfo(HttpServletRequest request) {

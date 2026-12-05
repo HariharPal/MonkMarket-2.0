@@ -1,4 +1,4 @@
-package com.monkmarket.identity_service.entity;
+package com.monkmarket.identity_service.entity.user;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

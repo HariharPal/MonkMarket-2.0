@@ -1,5 +1,6 @@
-package com.monkmarket.identity_service.entity;
+package com.monkmarket.identity_service.entity.auth;
 
+import com.monkmarket.identity_service.entity.user.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

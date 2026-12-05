@@ -1,6 +1,6 @@
 package com.monkmarket.identity_service.repository;
 
-import com.monkmarket.identity_service.entity.Role;
+import com.monkmarket.identity_service.entity.user.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
