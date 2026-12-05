@@ -50,12 +50,45 @@ services:
       DB_USERNAME: ${POSTGRES_USERNAME:-postgres}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
 
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ISSUER: ${JWT_ISSUER:monkmarket-identity}
+
     depends_on:
       postgres:
         condition: service_healthy
 
     networks:
       - monkmarket-network
+  commerce-service:
+    build:
+      context: .
+      dockerfile: commerce-service/Dockerfile
+
+    container_name: mm-commerce-service
+    restart: unless-stopped
+
+    ports:
+      - "8083:8083"
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      COMMERCE_SERVICE_PORT: 8083
+
+      DB_URL: jdbc:postgresql://postgres:5432/monkmarket
+      DB_USERNAME: ${POSTGRES_USERNAME:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ISSUER: ${JWT_ISSUER:monkmarket-identity}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - monkmarket-network
+
+
 
 
   api-gateway:
@@ -71,13 +104,22 @@ services:
 
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ISSUER: ${JWT_ISSUER:monkmarket-identity}
+      IDENTITY_SERVICE_URL: http://identity-service:8081
+      COMMERCE_SERVICE_URL: http://commerce-service:8083
+
 
     depends_on:
       identity-service:
         condition: service_started
+      commerce-service:
+        condition: service_started
 
     networks:
       - monkmarket-network
+
+
 
 
 volumes:

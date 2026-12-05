@@ -9,7 +9,8 @@ build/
 
 *.log
 
-.env
+.env.prod
+.env.dev
 *.properties.local
 *.yml.local
 application-local.properties
